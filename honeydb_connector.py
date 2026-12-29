@@ -41,7 +41,12 @@ class HoneydbConnector(BaseConnector):
         if response.status_code == 200:
             return RetVal(phantom.APP_SUCCESS, {})
 
-        return RetVal(action_result.set_status(phantom.APP_ERROR, "Empty response and no information in the header"), None)
+        return RetVal(
+            action_result.set_status(
+                phantom.APP_ERROR, "Empty response and no information in the header"
+            ),
+            None,
+        )
 
     def _process_html_response(self, response, action_result):
         # An html response, treat it like an error
@@ -67,14 +72,21 @@ class HoneydbConnector(BaseConnector):
         try:
             resp_json = r.json()
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"), None)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Unable to parse JSON response. Error: {e!s}"
+                ),
+                None,
+            )
 
         # Please specify the status codes here
         if 200 <= r.status_code < 399:
             return RetVal(phantom.APP_SUCCESS, resp_json)
 
         # You should process the error returned in the json
-        message = "Error from server. Status Code: {} Data from server: {}".format(r.status_code, r.text.replace("{", "{{").replace("}", "}}"))
+        message = "Error from server. Status Code: {} Data from server: {}".format(
+            r.status_code, r.text.replace("{", "{{").replace("}", "}}")
+        )
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
@@ -109,7 +121,9 @@ class HoneydbConnector(BaseConnector):
 
         return RetVal(action_result.set_status(phantom.APP_ERROR, message), None)
 
-    def _make_rest_call(self, endpoint, action_result, headers=None, params=None, data=None, method="get"):
+    def _make_rest_call(
+        self, endpoint, action_result, headers=None, params=None, data=None, method="get"
+    ):
         headers = {"X-HoneyDb-ApiId": self._api_id, "X-HoneyDb-ApiKey": self._api_key}
 
         resp_json = None
@@ -117,7 +131,9 @@ class HoneydbConnector(BaseConnector):
         try:
             request_func = getattr(requests, method)
         except AttributeError:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json)
+            return RetVal(
+                action_result.set_status(phantom.APP_ERROR, f"Invalid method: {method}"), resp_json
+            )
 
         # Create a URL to connect to
         url = BASE_URL + endpoint
@@ -125,7 +141,12 @@ class HoneydbConnector(BaseConnector):
         try:
             r = request_func(url, json=data, headers=headers, params=params)
         except Exception as e:
-            return RetVal(action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"), resp_json)
+            return RetVal(
+                action_result.set_status(
+                    phantom.APP_ERROR, f"Error Connecting to server. Details: {e!s}"
+                ),
+                resp_json,
+            )
 
         return self._process_response(r, action_result)
 
@@ -135,7 +156,9 @@ class HoneydbConnector(BaseConnector):
 
         self.save_progress("Connecting to HoneyDB")
         # make rest call
-        ret_val, response = self._make_rest_call("/bad-hosts", action_result, params=None, headers=None)
+        ret_val, response = self._make_rest_call(
+            "/bad-hosts", action_result, params=None, headers=None
+        )
 
         if phantom.is_fail(ret_val):
             # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -175,7 +198,9 @@ class HoneydbConnector(BaseConnector):
 
         if feed in ("bad hosts", "both"):
             # These are hosts that have sent info back to the HoneyDB.
-            ret_val, ips = self._make_rest_call("/bad-hosts", action_result, params=None, headers=None)
+            ret_val, ips = self._make_rest_call(
+                "/bad-hosts", action_result, params=None, headers=None
+            )
 
             if phantom.is_fail(ret_val):
                 # the call to the 3rd party device or service failed, action result should contain all the error details
@@ -202,7 +227,9 @@ class HoneydbConnector(BaseConnector):
                         summary["bad_hosts_last_seen"] = dict_ip["last_seen"]
 
         if feed in ("twitter", "both"):
-            ret_val, ips = self._make_rest_call("/twitter-threat-feed", action_result, params=None, headers=None)
+            ret_val, ips = self._make_rest_call(
+                "/twitter-threat-feed", action_result, params=None, headers=None
+            )
 
             if phantom.is_fail(ret_val):
                 return action_result.get_status()
@@ -218,7 +245,9 @@ class HoneydbConnector(BaseConnector):
                 # Only call 'twitter-threat-feed' with the ip if we found an IP, otherwise it would
                 # be weird if it found some additional tweets
                 self.debug_print("Making REST Call")
-                ret_val, tweets = self._make_rest_call(f"/twitter-threat-feed/{ip}", action_result, params=None, headers=None)
+                ret_val, tweets = self._make_rest_call(
+                    f"/twitter-threat-feed/{ip}", action_result, params=None, headers=None
+                )
                 if phantom.is_fail(ret_val):
                     return action_result.get_status()
 
