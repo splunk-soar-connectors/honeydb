@@ -156,7 +156,7 @@ class HoneydbConnector(BaseConnector):
 
         self.save_progress("Connecting to HoneyDB")
         # make rest call
-        ret_val, response = self._make_rest_call(
+        ret_val, _response = self._make_rest_call(
             "/bad-hosts", action_result, params=None, headers=None
         )
 
