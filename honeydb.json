@@ -14,9 +14,9 @@
     "utctime_updated": "2025-08-01T20:32:29.085799Z",
     "package_name": "phantom_honeydb",
     "main_module": "honeydb_connector.py",
-    "min_phantom_version": "4.9.39220",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
-    "python_version": "3.9, 3.13",
+    "python_version": "3.13",
     "fips_compliant": true,
     "latest_tested_version": [
         "cloud, api/v1 tested on 1st July, 2021"

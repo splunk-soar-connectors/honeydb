@@ -1,10 +1,10 @@
 # HoneyDB
 
-Publisher: Splunk \
-Connector Version: 2.0.11 \
-Product Vendor: HoneyDB \
-Product Name: HoneyDB \
-Minimum Product Version: 4.9.39220
+Publisher: Splunk <br>
+Connector Version: 2.0.11 <br>
+Product Vendor: HoneyDB <br>
+Product Name: HoneyDB <br>
+Minimum Product Version: 7.0.0
 
 Performs investigative actions on the HoneyDB service
 
@@ -19,14 +19,14 @@ VARIABLE | REQUIRED | TYPE | DESCRIPTION
 
 ### Supported Actions
 
-[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity \
+[test connectivity](#action-test-connectivity) - Validate the asset configuration for connectivity <br>
 [lookup ip](#action-lookup-ip) - Check for the presence of an IP in a threat intelligence feed
 
 ## action: 'test connectivity'
 
 Validate the asset configuration for connectivity
 
-Type: **test** \
+Type: **test** <br>
 Read only: **True**
 
 #### Action Parameters
@@ -41,7 +41,7 @@ No Output
 
 Check for the presence of an IP in a threat intelligence feed
 
-Type: **investigate** \
+Type: **investigate** <br>
 Read only: **True**
 
 Source feed to use for IP lookup:<ul><li><b>Both</b>: Merges the Bad Hosts and Twitter feed list of JSON dictionaries and searches for the IP with the additional information from Twitter for that specific IP</li><li><b>Bad Hosts</b>: Searches only in the list of bad hosts with no additional data from Twitter</li><li><b>Twitter</b>: Searches the IP in the Twitter feed with a list of tweets associated with that IP</li></ul>.
@@ -81,7 +81,7 @@ ______________________________________________________________________
 
 Auto-generated Splunk SOAR Connector documentation.
 
-Copyright 2025 Splunk Inc.
+Copyright 2026 Splunk Inc.
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
