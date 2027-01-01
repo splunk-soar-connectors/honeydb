@@ -1,4 +1,4 @@
-# File: honeydb_connector.py
+# This source file is honeydb_connector.py.
 #
 # Copyright (c) 2018-2025 Splunk Inc.
 #

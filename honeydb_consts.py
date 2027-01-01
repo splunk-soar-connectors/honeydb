@@ -1,4 +1,4 @@
-# File: honeydb_consts.py
+# This source file is honeydb_consts.py.
 #
 # Copyright (c) 2018-2025 Splunk Inc.
 #
